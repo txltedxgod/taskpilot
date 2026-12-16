@@ -1,4 +1,6 @@
-# 🛫 TaskPilot
+# TaskPilot
+
+[English](README.md) · [Українська](README.uk.md)
 
 [![CI](https://github.com/txltedxgod/taskpilot/actions/workflows/ci.yml/badge.svg)](https://github.com/txltedxgod/taskpilot/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/)
@@ -22,13 +24,11 @@ A self-contained dashboard that visualizes the example schedule in
 next run of every task, an arm/standby toggle, a manual "run now" trigger and
 a scrolling flight log.
 
-➡️ **[Open the Flight Deck demo](https://txltedxgod.github.io/taskpilot/dashboard.html)**
-
-Or run it locally — no build step, just open the file:
+Open the local Flight Deck preview directly:
 
 ```bash
-open docs/dashboard.html      # macOS
-start docs\dashboard.html     # Windows
+open docs/index.html      # macOS
+start docs\index.html     # Windows
 ```
 
 ---
