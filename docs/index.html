@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -543,12 +543,12 @@
     <div class="logpanel-body" id="logBody"></div>
   </div>
 
-  <div class="foot">TASKPILOT v0.1.0 — config: examples/tasks.yaml — все циферблаты считают по настоящему cron-парсеру</div>
+  <div class="foot">TASKPILOT v0.1.0 — config: examples/tasks.yaml — all dials run on the real cron parser</div>
 </div>
 
 <script>
 /* =========================================================
-   CRON ENGINE — порт src/taskpilot/cron.py
+   CRON ENGINE — port of src/taskpilot/cron.py
    ========================================================= */
 const ALIASES = {
   "@yearly":  "0 0 1 1 *",
@@ -609,7 +609,7 @@ function matches(cron, d) {
   if (!cron.hours.has(d.getHours())) return false;
   if (!cron.months.has(d.getMonth() + 1)) return false;
 
-  const dow = d.getDay(); // JS: Sunday=0 — совпадает с cron
+  const dow = d.getDay(); // JS: Sunday=0 — matches cron
   const domMatch = cron.doms.has(d.getDate());
   const dowMatch = cron.dows.has(dow);
 
@@ -645,7 +645,7 @@ function prevBefore(cron, from) {
 const TASKS = [
   {
     name: "heartbeat",
-    desc: "Простая запись в лог каждые 5 минут — proof of life.",
+    desc: "Simple log entry every 5 minutes — proof of life.",
     schedule: "*/5 * * * *",
     action: "log",
     enabled: true,
@@ -653,7 +653,7 @@ const TASKS = [
   },
   {
     name: "workday-greeting",
-    desc: "Приветствие по будням в 09:00.",
+    desc: "Weekday greeting at 09:00.",
     schedule: "0 9 * * 1-5",
     action: "shell",
     enabled: true,
@@ -661,7 +661,7 @@ const TASKS = [
   },
   {
     name: "nightly-backup",
-    desc: "Архивация ./data каждую полночь.",
+    desc: "Archive ./data every midnight.",
     schedule: "@daily",
     action: "shell",
     enabled: false,
@@ -669,7 +669,7 @@ const TASKS = [
   },
   {
     name: "health-check",
-    desc: "Пинг сервиса каждый час, фиксация HTTP-статуса.",
+    desc: "Ping service every hour and record HTTP status.",
     schedule: "@hourly",
     action: "http",
     enabled: false,
@@ -677,7 +677,7 @@ const TASKS = [
   },
   {
     name: "notify-webhook",
-    desc: "Отправка heartbeat-пейлоада в вебхук каждые 6 часов.",
+    desc: "Send heartbeat payload to webhook every 6 hours.",
     schedule: "0 */6 * * *",
     action: "webhook",
     enabled: false,
@@ -706,7 +706,7 @@ function fmtDuration(ms) {
   const h = Math.floor(s / 3600); s %= 3600;
   const m = Math.floor(s / 60); s %= 60;
   const pad = n => String(n).padStart(2, '0');
-  if (days > 0) return `${days}д ${pad(h)}:${pad(m)}:${pad(s)}`;
+  if (days > 0) return `${days}d ${pad(h)}:${pad(m)}:${pad(s)}`;
   return `${pad(h)}:${pad(m)}:${pad(s)}`;
 }
 
@@ -793,11 +793,11 @@ function pushLog(tag, tagClass, msg) {
 
 document.getElementById('clearLog').addEventListener('click', () => {
   logBody.innerHTML = '';
-  pushLog('SYS', 'std', 'flight log очищен');
+  pushLog('SYS', 'std', 'flight log cleared');
 });
 
 /* seed */
-pushLog('SYS', 'std', 'TaskPilot console online — конфиг загружен (5 задач, 2 активны)');
+pushLog('SYS', 'std', 'TaskPilot console online — config loaded (5 tasks, 2 active)');
 
 /* =========================================================
    INTERACTIONS
@@ -813,7 +813,7 @@ grid.querySelectorAll('.card').forEach(card => {
     const led = card.querySelector('.led');
     const prevState = led.dataset.state;
     led.dataset.state = 'armed';
-    pushLog('MANUAL', 'man', `${task.name} → действие "${task.action}" выполнено вручную (--dry-run)`);
+    pushLog('MANUAL', 'man', `${task.name} -> action "${task.action}" executed manually (--dry-run)`);
     setTimeout(() => {
       runBtn.classList.remove('running');
       runBtn.textContent = 'RUN NOW';
@@ -831,11 +831,11 @@ grid.querySelectorAll('.card').forEach(card => {
       const now = new Date();
       task.next = nextAfter(task.cron, now);
       task.prev = prevBefore(task.cron, now);
-      pushLog('SYS', 'std', `${task.name} переведена в ARMED — следующий запуск ${fmtAbsolute(task.next)}`);
+      pushLog('SYS', 'std', `${task.name} switched to ARMED — next run ${fmtAbsolute(task.next)}`);
     } else {
       task.next = null;
       task.prev = null;
-      pushLog('SYS', 'std', `${task.name} переведена в STANDBY`);
+      pushLog('SYS', 'std', `${task.name} switched to STANDBY`);
     }
     refreshArmedCount();
   });
@@ -870,7 +870,7 @@ function tick() {
     }
 
     if (now >= task.next) {
-      pushLog('AUTO', 'ok', `${task.name} → авто-запуск по расписанию "${task.schedule}"`);
+      pushLog('AUTO', 'ok', `${task.name} -> auto-run on schedule "${task.schedule}"`);
       task.prev = task.next;
       task.next = nextAfter(task.cron, now);
     }
