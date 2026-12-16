@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,6 +8,40 @@
   @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500&display=swap');
 
   :root {
+    --mono: 'JetBrains Mono', monospace;
+    --display: 'Oswald', sans-serif;
+    --body: 'IBM Plex Sans', sans-serif;
+  }
+
+  :root,
+  [data-theme="light"] {
+    --bg: #f3f6f4;
+    --bg-grid: #e8eeea;
+    --panel: #ffffff;
+    --panel-2: #f7faf8;
+    --border: #cddbd3;
+    --border-soft: #e2ebe6;
+    --green: #0d7a4f;
+    --green-soft: rgba(13, 122, 79, 0.10);
+    --green-dim: #7ec2a4;
+    --amber: #b45309;
+    --amber-soft: rgba(180, 83, 9, 0.10);
+    --amber-dim: #cbd5e1;
+    --red: #c81e32;
+    --blue: #0369a1;
+    --blue-soft: rgba(3, 105, 161, 0.10);
+    --purple: #6d28d9;
+    --purple-soft: rgba(109, 40, 217, 0.10);
+    --text: #112219;
+    --text-dim: #4c6356;
+    --text-faint: #6b8175;
+    --grid-line: rgba(13, 122, 79, 0.055);
+    --radial-glow: rgba(13, 122, 79, 0.06);
+    --topbar-shadow: 0 12px 30px -22px rgba(17, 34, 25, 0.25);
+    --glow-none: none;
+  }
+
+  [data-theme="dark"] {
     --bg: #070b09;
     --bg-grid: #0d1410;
     --panel: #101a14;
@@ -15,18 +49,23 @@
     --border: #233329;
     --border-soft: #1a2a20;
     --green: #3dffa3;
+    --green-soft: rgba(61, 255, 163, 0.08);
     --green-dim: #1f5c41;
     --amber: #ffb238;
+    --amber-soft: rgba(255, 178, 56, 0.08);
     --amber-dim: #6b4d1a;
     --red: #ff5c6a;
     --blue: #5cc8ff;
+    --blue-soft: rgba(92, 200, 255, 0.08);
     --purple: #c79bff;
+    --purple-soft: rgba(199, 155, 255, 0.08);
     --text: #d3ecdf;
     --text-dim: #6f8a7a;
     --text-faint: #44594c;
-    --mono: 'JetBrains Mono', monospace;
-    --display: 'Oswald', sans-serif;
-    --body: 'IBM Plex Sans', sans-serif;
+    --grid-line: rgba(61, 255, 163, 0.025);
+    --radial-glow: rgba(61, 255, 163, 0.05);
+    --topbar-shadow: 0 0 0 1px rgba(61,255,163,0.04), 0 12px 30px -20px rgba(61,255,163,0.5);
+    --glow-none: 0 0 8px var(--green);
   }
 
   * { box-sizing: border-box; }
@@ -42,9 +81,9 @@
 
   body {
     background-image:
-      radial-gradient(circle at 50% 0%, rgba(61,255,163,0.05), transparent 60%),
-      repeating-linear-gradient(0deg, rgba(61,255,163,0.025) 0px, rgba(61,255,163,0.025) 1px, transparent 1px, transparent 28px),
-      repeating-linear-gradient(90deg, rgba(61,255,163,0.025) 0px, rgba(61,255,163,0.025) 1px, transparent 1px, transparent 28px);
+      radial-gradient(circle at 50% 0%, var(--radial-glow), transparent 60%),
+      repeating-linear-gradient(0deg, var(--grid-line) 0px, var(--grid-line) 1px, transparent 1px, transparent 28px),
+      repeating-linear-gradient(90deg, var(--grid-line) 0px, var(--grid-line) 1px, transparent 1px, transparent 28px);
     background-attachment: fixed;
   }
 
@@ -65,7 +104,7 @@
     background: linear-gradient(180deg, var(--panel), var(--panel-2));
     border: 1px solid var(--border);
     border-radius: 10px;
-    box-shadow: 0 0 0 1px rgba(61,255,163,0.04), 0 12px 30px -20px rgba(61,255,163,0.5);
+    box-shadow: var(--topbar-shadow);
   }
 
   .brand {
@@ -75,9 +114,20 @@
   }
 
   .brand-icon {
-    font-size: 28px;
-    filter: drop-shadow(0 0 8px rgba(61,255,163,0.55));
-    transform: rotate(-8deg);
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    background: var(--green-soft);
+    border: 1px solid var(--green-dim);
+    color: var(--green);
+    flex-shrink: 0;
+  }
+
+  .brand-icon svg {
+    width: 22px;
+    height: 22px;
   }
 
   .brand-title {
@@ -86,20 +136,26 @@
     font-size: 22px;
     letter-spacing: 4px;
     color: var(--green);
-    text-shadow: 0 0 12px rgba(61,255,163,0.35);
   }
 
   .brand-sub {
     font-family: var(--mono);
     font-size: 11px;
-    letter-spacing: 3px;
+    letter-spacing: 2.5px;
     color: var(--text-dim);
     margin-top: 2px;
   }
 
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
   .status-cluster {
     display: flex;
-    gap: 28px;
+    gap: 24px;
     flex-wrap: wrap;
   }
 
@@ -129,12 +185,47 @@
 
   .status-ok { color: var(--green); }
 
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .ctrl-btn {
+    height: 36px;
+    min-width: 38px;
+    padding: 0 11px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--panel-2);
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+
+  .ctrl-btn:hover {
+    border-color: var(--green);
+    color: var(--green);
+  }
+
+  .ctrl-btn svg {
+    width: 16px;
+    height: 16px;
+  }
+
   .pulse-dot {
     width: 8px;
     height: 8px;
     border-radius: 50%;
     background: var(--green);
-    box-shadow: 0 0 8px var(--green);
+    box-shadow: var(--glow-none);
     animation: pulse 2s ease-in-out infinite;
   }
 
@@ -166,11 +257,10 @@
 
   .card[data-enabled="true"] {
     border-color: var(--border);
-    box-shadow: inset 0 0 0 1px rgba(61,255,163,0.03);
   }
 
   .card[data-enabled="false"] {
-    opacity: 0.62;
+    opacity: 0.68;
   }
 
   .card-head {
@@ -185,13 +275,12 @@
     border-radius: 50%;
     background: var(--text-faint);
     flex-shrink: 0;
-    box-shadow: 0 0 6px transparent;
     transition: background 0.3s, box-shadow 0.3s;
   }
 
   .led[data-state="enabled"] {
     background: var(--green);
-    box-shadow: 0 0 8px var(--green);
+    box-shadow: var(--glow-none);
     animation: pulse 2.4s ease-in-out infinite;
   }
 
@@ -226,10 +315,10 @@
     border: 1px solid currentColor;
   }
 
-  .chip-log    { color: var(--green); background: rgba(61,255,163,0.08); }
-  .chip-shell  { color: var(--amber); background: rgba(255,178,56,0.08); }
-  .chip-http   { color: var(--blue);  background: rgba(92,200,255,0.08); }
-  .chip-webhook{ color: var(--purple);background: rgba(199,155,255,0.08); }
+  .chip-log     { color: var(--green);  background: var(--green-soft); }
+  .chip-shell   { color: var(--amber);  background: var(--amber-soft); }
+  .chip-http    { color: var(--blue);   background: var(--blue-soft); }
+  .chip-webhook { color: var(--purple); background: var(--purple-soft); }
 
   .card-desc {
     font-size: 12.5px;
@@ -270,7 +359,6 @@
     stroke-width: 6;
     stroke-linecap: round;
     transition: stroke-dashoffset 0.6s ease;
-    filter: drop-shadow(0 0 4px rgba(61,255,163,0.6));
   }
 
   .card[data-enabled="false"] .dial-progress {
@@ -304,7 +392,7 @@
     margin-top: 2px;
   }
 
-  .card[data-enabled="false"] .dial-time { color: var(--text-faint); font-size: 12px; }
+  .card[data-enabled="false"] .dial-time { color: var(--text-faint); font-size: 11px; }
 
   /* ---------- META ---------- */
   .card-meta {
@@ -355,7 +443,7 @@
     font-weight: 600;
     letter-spacing: 2.5px;
     color: var(--green);
-    background: rgba(61,255,163,0.06);
+    background: var(--green-soft);
     border: 1px solid var(--green-dim);
     border-radius: 6px;
     padding: 8px 16px;
@@ -364,15 +452,14 @@
   }
 
   .btn-run:hover {
-    background: rgba(61,255,163,0.15);
     border-color: var(--green);
-    box-shadow: 0 0 12px rgba(61,255,163,0.25);
+    opacity: 0.9;
   }
 
   .btn-run:active { transform: translateY(1px); }
 
   .btn-run.running {
-    color: var(--bg);
+    color: var(--panel);
     background: var(--green);
     border-color: var(--green);
   }
@@ -413,14 +500,13 @@
   }
 
   .switch input:checked + .slider {
-    background: rgba(61,255,163,0.15);
+    background: var(--green-soft);
     border-color: var(--green-dim);
   }
 
   .switch input:checked + .slider::before {
     transform: translateX(18px);
     background: var(--green);
-    box-shadow: 0 0 6px var(--green);
   }
 
   /* ---------- LOG PANEL ---------- */
@@ -443,14 +529,18 @@
     justify-content: space-between;
   }
 
-  .logpanel-header span.clear {
+  .logpanel-header button.clear {
+    background: none;
+    border: none;
+    padding: 0;
     font-family: var(--mono);
+    font-size: 11px;
     letter-spacing: 1px;
     color: var(--text-dim);
     cursor: pointer;
     transition: color 0.2s;
   }
-  .logpanel-header span.clear:hover { color: var(--green); }
+  .logpanel-header button.clear:hover { color: var(--green); }
 
   .logpanel-body {
     font-family: var(--mono);
@@ -499,10 +589,18 @@
   }
 
   @media (max-width: 640px) {
+    .topbar-right { width: 100%; justify-content: space-between; }
     .status-cluster { width: 100%; justify-content: space-between; }
     .status-item { align-items: flex-start; }
     .card-body { flex-direction: column; align-items: flex-start; }
     .card-meta { width: 100%; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+    }
   }
 </style>
 </head>
@@ -511,24 +609,36 @@
 
   <header class="topbar">
     <div class="brand">
-      <div class="brand-icon">🛫</div>
+      <div class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M12 7v5l3 3"/>
+          <path d="M3 12h2M19 12h2M12 3v2M12 19v2"/>
+        </svg>
+      </div>
       <div>
         <div class="brand-title">TASKPILOT</div>
-        <div class="brand-sub">FLIGHT DECK // SCHEDULER CONSOLE</div>
+        <div class="brand-sub" id="brandSub">FLIGHT DECK — SCHEDULER CONSOLE</div>
       </div>
     </div>
-    <div class="status-cluster">
-      <div class="status-item">
-        <span class="status-label">SYSTEM TIME</span>
-        <span class="status-value mono" id="clock">--:--:--</span>
+    <div class="topbar-right">
+      <div class="status-cluster">
+        <div class="status-item">
+          <span class="status-label" id="lblSysTime">SYSTEM TIME</span>
+          <span class="status-value mono" id="clock">--:--:--</span>
+        </div>
+        <div class="status-item">
+          <span class="status-label" id="lblUptime">SESSION UPTIME</span>
+          <span class="status-value mono" id="uptime">00:00:00</span>
+        </div>
+        <div class="status-item">
+          <span class="status-label" id="lblStatus">STATUS</span>
+          <span class="status-value status-ok"><span class="pulse-dot"></span><span id="armedCount">0</span> <span id="lblArmed">ARMED</span></span>
+        </div>
       </div>
-      <div class="status-item">
-        <span class="status-label">SESSION UPTIME</span>
-        <span class="status-value mono" id="uptime">00:00:00</span>
-      </div>
-      <div class="status-item">
-        <span class="status-label">STATUS</span>
-        <span class="status-value status-ok"><span class="pulse-dot"></span><span id="armedCount">0</span> ARMED</span>
+      <div class="controls">
+        <button type="button" class="ctrl-btn" id="langBtn" aria-label="Switch language">EN</button>
+        <button type="button" class="ctrl-btn" id="themeBtn" aria-label="Toggle theme"></button>
       </div>
     </div>
   </header>
@@ -537,364 +647,500 @@
 
   <div class="logpanel">
     <div class="logpanel-header">
-      <span>FLIGHT LOG</span>
-      <span class="clear" id="clearLog">CLEAR ▾</span>
+      <span id="lblFlightLog">FLIGHT LOG</span>
+      <button type="button" class="clear" id="clearLog">CLEAR</button>
     </div>
     <div class="logpanel-body" id="logBody"></div>
   </div>
 
-  <div class="foot">TASKPILOT v0.1.0 — config: examples/tasks.yaml — all dials run on the real cron parser</div>
+  <div class="foot" id="footerNote">TASKPILOT v0.1.0 — config: examples/tasks.yaml — all dials run on the real cron parser</div>
 </div>
 
 <script>
-/* =========================================================
-   CRON ENGINE — port of src/taskpilot/cron.py
-   ========================================================= */
-const ALIASES = {
-  "@yearly":  "0 0 1 1 *",
-  "@annually":"0 0 1 1 *",
-  "@monthly": "0 0 1 * *",
-  "@weekly":  "0 0 * * 0",
-  "@daily":   "0 0 * * *",
-  "@midnight":"0 0 * * *",
-  "@hourly":  "0 * * * *",
-};
+(() => {
+  'use strict';
 
-const FIELD_BOUNDS = [[0,59],[0,23],[1,31],[1,12],[0,6]];
+  const LS_THEME = 'taskpilot.theme';
+  const LS_LANG = 'taskpilot.lang';
 
-function parseField(field, low, high) {
-  const values = new Set();
-  for (let part of field.split(",")) {
-    part = part.trim();
-    if (!part) throw new Error(`Empty component in cron field: ${field}`);
-    let step = 1, base = part;
-    if (part.includes("/")) {
-      const [b, s] = part.split("/");
-      if (!/^\d+$/.test(s) || Number(s) === 0) throw new Error(`Invalid step: ${part}`);
-      step = Number(s);
-      base = b;
+  const savedTheme = localStorage.getItem(LS_THEME);
+  let theme = (savedTheme === 'dark' || savedTheme === 'light') ? savedTheme : 'light';
+  const savedLang = localStorage.getItem(LS_LANG);
+  let lang = (savedLang === 'uk' || savedLang === 'en') ? savedLang : 'en';
+
+  const I18N = {
+    en: {
+      docTitle: 'TaskPilot — Flight Deck',
+      locale: 'en-GB',
+      brandSub: 'FLIGHT DECK — SCHEDULER CONSOLE',
+      sysTime: 'SYSTEM TIME',
+      uptime: 'SESSION UPTIME',
+      status: 'STATUS',
+      armed: 'ARMED',
+      nextRun: 'NEXT RUN',
+      standby: 'STANDBY',
+      schedule: 'SCHEDULE',
+      nextAt: 'NEXT AT',
+      runNow: 'RUN NOW',
+      running: 'RUNNING…',
+      flightLog: 'FLIGHT LOG',
+      clear: 'CLEAR',
+      footer: 'TASKPILOT v0.1.0 — config: examples/tasks.yaml — all dials run on the real cron parser',
+      langBtn: 'EN',
+      langTitle: 'Switch language to Ukrainian',
+      themeTitle: 'Toggle theme',
+      dayUnit: 'd',
+      logOnline: (total, active) => `TaskPilot console online — config loaded (${total} tasks, ${active} active)`,
+      logCleared: 'flight log cleared',
+      logManual: (name, action) => `${name} -> action "${action}" executed manually (--dry-run)`,
+      logArmed: (name, at) => `${name} switched to ARMED — next run ${at}`,
+      logStandby: (name) => `${name} switched to STANDBY`,
+      logAuto: (name, sched) => `${name} -> auto-run on schedule "${sched}"`,
+      tasks: {
+        'heartbeat': 'Simple log entry every 5 minutes — proof of life.',
+        'workday-greeting': 'Weekday greeting at 09:00.',
+        'nightly-backup': 'Archive ./data every midnight.',
+        'health-check': 'Ping service every hour and record HTTP status.',
+        'notify-webhook': 'Send heartbeat payload to webhook every 6 hours.'
+      }
+    },
+    uk: {
+      docTitle: 'TaskPilot — Flight Deck',
+      locale: 'uk-UA',
+      brandSub: 'FLIGHT DECK — КОНСОЛЬ ПЛАНУВАЛЬНИКА',
+      sysTime: 'СИСТЕМНИЙ ЧАС',
+      uptime: 'ЧАС СЕСІЇ',
+      status: 'СТАТУС',
+      armed: 'АКТИВНИХ',
+      nextRun: 'НАСТУПНИЙ ЗАПУСК',
+      standby: 'ОЧІКУВАННЯ',
+      schedule: 'РОЗКЛАД',
+      nextAt: 'НАСТУПНИЙ ЧАС',
+      runNow: 'ЗАПУСТИТИ',
+      running: 'ВИКОНАННЯ…',
+      flightLog: 'ЖУРНАЛ ПОЛЬОТІВ',
+      clear: 'ОЧИСТИТИ',
+      footer: 'TASKPILOT v0.1.0 — конфіг: examples/tasks.yaml — усі таймери працюють на реальному cron-парсері',
+      langBtn: 'UK',
+      langTitle: 'Перемкнути мову на англійську',
+      themeTitle: 'Змінити тему',
+      dayUnit: 'д',
+      logOnline: (total, active) => `Консоль TaskPilot активна — конфіг завантажено (${total} задач, ${active} активних)`,
+      logCleared: 'журнал польотів очищено',
+      logManual: (name, action) => `${name} -> дію "${action}" виконано вручну (--dry-run)`,
+      logArmed: (name, at) => `${name} переведено в ARMED — наступний запуск ${at}`,
+      logStandby: (name) => `${name} переведено в режим ОЧІКУВАННЯ`,
+      logAuto: (name, sched) => `${name} -> автозапуск за розкладом "${sched}"`,
+      tasks: {
+        'heartbeat': 'Простий запис у лог кожні 5 хвилин — перевірка активності.',
+        'workday-greeting': 'Привітання у будні дні о 09:00.',
+        'nightly-backup': 'Архівування ./data щодня опівночі.',
+        'health-check': 'Запит до сервісу щогодини та запис HTTP-статусу.',
+        'notify-webhook': 'Надсилання heartbeat-події на webhook кожні 6 годин.'
+      }
     }
-    let start, end;
-    if (base === "*") { start = low; end = high; }
-    else if (base.includes("-")) {
-      const [a, b] = base.split("-");
-      if (!/^\d+$/.test(a) || !/^\d+$/.test(b)) throw new Error(`Invalid range: ${part}`);
-      start = Number(a); end = Number(b);
-    } else if (/^\d+$/.test(base)) {
-      start = end = Number(base);
-    } else throw new Error(`Invalid token: ${part}`);
-    if (start > end) throw new Error(`Range start > end: ${part}`);
-    if (start < low || end > high) throw new Error(`Out of bounds (${low}-${high}): ${part}`);
-    for (let v = start; v <= end; v += step) values.add(v);
-  }
-  return values;
-}
-
-function parseCron(expression) {
-  const raw = expression.trim();
-  const normalized = ALIASES[raw.toLowerCase()] || raw;
-  const fields = normalized.split(/\s+/);
-  if (fields.length !== 5) throw new Error(`Expected 5 cron fields, got ${fields.length}: ${expression}`);
-  const [minutes, hours, doms, months, dows] = fields.map((f, i) => parseField(f, FIELD_BOUNDS[i][0], FIELD_BOUNDS[i][1]));
-  return {
-    expression,
-    minutes, hours, doms, months, dows,
-    domRestricted: !(doms.size === 31),
-    dowRestricted: !(dows.size === 7),
   };
-}
 
-function matches(cron, d) {
-  if (!cron.minutes.has(d.getMinutes())) return false;
-  if (!cron.hours.has(d.getHours())) return false;
-  if (!cron.months.has(d.getMonth() + 1)) return false;
-
-  const dow = d.getDay(); // JS: Sunday=0 — matches cron
-  const domMatch = cron.doms.has(d.getDate());
-  const dowMatch = cron.dows.has(dow);
-
-  if (cron.domRestricted && cron.dowRestricted) return domMatch || dowMatch;
-  return domMatch && dowMatch;
-}
-
-const MAX_SEARCH = 366 * 24 * 60;
-
-function nextAfter(cron, from) {
-  let candidate = new Date(from.getTime() + 60000);
-  candidate.setSeconds(0, 0);
-  for (let i = 0; i < MAX_SEARCH; i++) {
-    if (matches(cron, candidate)) return candidate;
-    candidate = new Date(candidate.getTime() + 60000);
-  }
-  throw new Error(`No matching time within one year for ${cron.expression}`);
-}
-
-function prevBefore(cron, from) {
-  let candidate = new Date(from.getTime() - 60000);
-  candidate.setSeconds(0, 0);
-  for (let i = 0; i < MAX_SEARCH; i++) {
-    if (matches(cron, candidate)) return candidate;
-    candidate = new Date(candidate.getTime() - 60000);
-  }
-  throw new Error(`No matching prior time within one year for ${cron.expression}`);
-}
-
-/* =========================================================
-   TASK DATA — examples/tasks.yaml
-   ========================================================= */
-const TASKS = [
-  {
-    name: "heartbeat",
-    desc: "Simple log entry every 5 minutes — proof of life.",
-    schedule: "*/5 * * * *",
-    action: "log",
-    enabled: true,
-    meta: { "MESSAGE": "TaskPilot is alive" },
-  },
-  {
-    name: "workday-greeting",
-    desc: "Weekday greeting at 09:00.",
-    schedule: "0 9 * * 1-5",
-    action: "shell",
-    enabled: true,
-    meta: { "CMD": "echo 'Good morning! Time to automate.'" },
-  },
-  {
-    name: "nightly-backup",
-    desc: "Archive ./data every midnight.",
-    schedule: "@daily",
-    action: "shell",
-    enabled: false,
-    meta: { "CMD": "tar czf backup-$(date +%F).tgz ./data" },
-  },
-  {
-    name: "health-check",
-    desc: "Ping service every hour and record HTTP status.",
-    schedule: "@hourly",
-    action: "http",
-    enabled: false,
-    meta: { "URL": "https://example.com/health", "METHOD": "GET" },
-  },
-  {
-    name: "notify-webhook",
-    desc: "Send heartbeat payload to webhook every 6 hours.",
-    schedule: "0 */6 * * *",
-    action: "webhook",
-    enabled: false,
-    meta: { "URL": "https://example.com/webhook" },
-  },
-];
-
-const CHIP_CLASS = { log: "chip-log", shell: "chip-shell", http: "chip-http", webhook: "chip-webhook" };
-const R = 52;
-const CIRC = 2 * Math.PI * R;
-
-/* =========================================================
-   STATE + RENDER
-   ========================================================= */
-const startTime = Date.now();
-let logCounter = 0;
-
-function fmtClock(d) {
-  return d.toLocaleTimeString('ru-RU', { hour12: false });
-}
-
-function fmtDuration(ms) {
-  if (ms < 0) ms = 0;
-  let s = Math.floor(ms / 1000);
-  const days = Math.floor(s / 86400); s %= 86400;
-  const h = Math.floor(s / 3600); s %= 3600;
-  const m = Math.floor(s / 60); s %= 60;
-  const pad = n => String(n).padStart(2, '0');
-  if (days > 0) return `${days}d ${pad(h)}:${pad(m)}:${pad(s)}`;
-  return `${pad(h)}:${pad(m)}:${pad(s)}`;
-}
-
-function fmtAbsolute(d) {
-  return d.toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false });
-}
-
-const grid = document.getElementById('taskGrid');
-
-TASKS.forEach((task, idx) => {
-  task.cron = parseCron(task.schedule);
-  const now = new Date();
-  if (task.enabled) {
-    task.next = nextAfter(task.cron, now);
-    task.prev = prevBefore(task.cron, now);
-  } else {
-    task.next = null;
-    task.prev = null;
+  function tr() {
+    return I18N[lang] || I18N.en;
   }
 
-  const card = document.createElement('article');
-  card.className = 'card';
-  card.dataset.enabled = task.enabled;
-  card.dataset.idx = idx;
+  /* =========================================================
+     CRON ENGINE — port of src/taskpilot/cron.py
+     ========================================================= */
+  const ALIASES = {
+    "@yearly":  "0 0 1 1 *",
+    "@annually":"0 0 1 1 *",
+    "@monthly": "0 0 1 * *",
+    "@weekly":  "0 0 * * 0",
+    "@daily":   "0 0 * * *",
+    "@midnight":"0 0 * * *",
+    "@hourly":  "0 * * * *",
+  };
 
-  const metaRows = Object.entries(task.meta).map(([k, v]) =>
-    `<div class="meta-row"><span class="meta-key">${k}</span><span class="meta-val mono" title="${escapeHtml(String(v))}">${escapeHtml(String(v))}</span></div>`
-  ).join('');
+  const FIELD_BOUNDS = [[0,59],[0,23],[1,31],[1,12],[0,6]];
 
-  card.innerHTML = `
-    <div class="card-head">
-      <span class="led" data-state="${task.enabled ? 'enabled' : 'disabled'}"></span>
-      <h2 class="card-title">${task.name}</h2>
-      <span class="chip ${CHIP_CLASS[task.action]}">${task.action}</span>
-    </div>
-    <p class="card-desc">${task.desc}</p>
-    <div class="card-body">
-      <div class="dial-wrap">
-        <svg class="dial" viewBox="0 0 120 120">
-          <circle class="dial-track" cx="60" cy="60" r="${R}"></circle>
-          <circle class="dial-progress" cx="60" cy="60" r="${R}" stroke-dasharray="${CIRC}" stroke-dashoffset="${CIRC}"></circle>
-        </svg>
-        <div class="dial-center">
-          <div class="dial-time">--:--:--</div>
-          <div class="dial-label">NEXT RUN</div>
-        </div>
-      </div>
-      <div class="card-meta">
-        <div class="meta-row"><span class="meta-key">SCHEDULE</span><span class="meta-val mono">${task.schedule}</span></div>
-        <div class="meta-row"><span class="meta-key">NEXT AT</span><span class="meta-val mono next-at">—</span></div>
-        ${metaRows}
-      </div>
-    </div>
-    <div class="card-actions">
-      <button class="btn-run">RUN NOW</button>
-      <label class="switch">
-        <input type="checkbox" ${task.enabled ? 'checked' : ''}>
-        <span class="slider"></span>
-      </label>
-    </div>
-  `;
+  function parseField(field, low, high) {
+    const values = new Set();
+    for (let part of field.split(",")) {
+      part = part.trim();
+      if (!part) throw new Error(`Empty component in cron field: ${field}`);
+      let step = 1, base = part;
+      if (part.includes("/")) {
+        const [b, s] = part.split("/");
+        if (!/^\d+$/.test(s) || Number(s) === 0) throw new Error(`Invalid step: ${part}`);
+        step = Number(s);
+        base = b;
+      }
+      let start, end;
+      if (base === "*") { start = low; end = high; }
+      else if (base.includes("-")) {
+        const [a, b] = base.split("-");
+        if (!/^\d+$/.test(a) || !/^\d+$/.test(b)) throw new Error(`Invalid range: ${part}`);
+        start = Number(a); end = Number(b);
+      } else if (/^\d+$/.test(base)) {
+        start = end = Number(base);
+      } else throw new Error(`Invalid token: ${part}`);
+      if (start > end) throw new Error(`Range start > end: ${part}`);
+      if (start < low || end > high) throw new Error(`Out of bounds (${low}-${high}): ${part}`);
+      for (let v = start; v <= end; v += step) values.add(v);
+    }
+    return values;
+  }
 
-  grid.appendChild(card);
-});
+  function parseCron(expression) {
+    const raw = expression.trim();
+    const normalized = ALIASES[raw.toLowerCase()] || raw;
+    const fields = normalized.split(/\s+/);
+    if (fields.length !== 5) throw new Error(`Expected 5 cron fields, got ${fields.length}: ${expression}`);
+    const [minutes, hours, doms, months, dows] = fields.map((f, i) => parseField(f, FIELD_BOUNDS[i][0], FIELD_BOUNDS[i][1]));
+    return {
+      expression,
+      minutes, hours, doms, months, dows,
+      domRestricted: !(doms.size === 31),
+      dowRestricted: !(dows.size === 7),
+    };
+  }
 
-function escapeHtml(s) {
-  return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
+  function matches(cron, d) {
+    if (!cron.minutes.has(d.getMinutes())) return false;
+    if (!cron.hours.has(d.getHours())) return false;
+    if (!cron.months.has(d.getMonth() + 1)) return false;
 
-/* =========================================================
-   LOG
-   ========================================================= */
-const logBody = document.getElementById('logBody');
+    const dow = d.getDay();
+    const domMatch = cron.doms.has(d.getDate());
+    const dowMatch = cron.dows.has(dow);
 
-function pushLog(tag, tagClass, msg) {
-  const line = document.createElement('div');
-  line.className = 'log-line';
-  const ts = fmtClock(new Date());
-  line.innerHTML = `<span class="log-ts">${ts}</span><span class="log-tag ${tagClass}">${tag}</span><span class="log-msg">${escapeHtml(msg)}</span>`;
-  logBody.prepend(line);
-  logCounter++;
-  while (logBody.children.length > 60) logBody.removeChild(logBody.lastChild);
-}
+    if (cron.domRestricted && cron.dowRestricted) return domMatch || dowMatch;
+    return domMatch && dowMatch;
+  }
 
-document.getElementById('clearLog').addEventListener('click', () => {
-  logBody.innerHTML = '';
-  pushLog('SYS', 'std', 'flight log cleared');
-});
+  const MAX_SEARCH = 366 * 24 * 60;
 
-/* seed */
-pushLog('SYS', 'std', 'TaskPilot console online — config loaded (5 tasks, 2 active)');
+  function nextAfter(cron, from) {
+    let candidate = new Date(from.getTime() + 60000);
+    candidate.setSeconds(0, 0);
+    for (let i = 0; i < MAX_SEARCH; i++) {
+      if (matches(cron, candidate)) return candidate;
+      candidate = new Date(candidate.getTime() + 60000);
+    }
+    throw new Error(`No matching time within one year for ${cron.expression}`);
+  }
 
-/* =========================================================
-   INTERACTIONS
-   ========================================================= */
-grid.querySelectorAll('.card').forEach(card => {
-  const idx = Number(card.dataset.idx);
-  const task = TASKS[idx];
+  function prevBefore(cron, from) {
+    let candidate = new Date(from.getTime() - 60000);
+    candidate.setSeconds(0, 0);
+    for (let i = 0; i < MAX_SEARCH; i++) {
+      if (matches(cron, candidate)) return candidate;
+      candidate = new Date(candidate.getTime() - 60000);
+    }
+    throw new Error(`No matching prior time within one year for ${cron.expression}`);
+  }
 
-  const runBtn = card.querySelector('.btn-run');
-  runBtn.addEventListener('click', () => {
-    runBtn.classList.add('running');
-    runBtn.textContent = 'RUNNING…';
-    const led = card.querySelector('.led');
-    const prevState = led.dataset.state;
-    led.dataset.state = 'armed';
-    pushLog('MANUAL', 'man', `${task.name} -> action "${task.action}" executed manually (--dry-run)`);
-    setTimeout(() => {
-      runBtn.classList.remove('running');
-      runBtn.textContent = 'RUN NOW';
-      led.dataset.state = prevState;
-    }, 850);
-  });
+  /* =========================================================
+     TASK DATA — examples/tasks.yaml
+     ========================================================= */
+  const TASKS = [
+    {
+      name: "heartbeat",
+      schedule: "*/5 * * * *",
+      action: "log",
+      enabled: true,
+      meta: { "MESSAGE": "TaskPilot is alive" },
+    },
+    {
+      name: "workday-greeting",
+      schedule: "0 9 * * 1-5",
+      action: "shell",
+      enabled: true,
+      meta: { "CMD": "echo 'Good morning! Time to automate.'" },
+    },
+    {
+      name: "nightly-backup",
+      schedule: "@daily",
+      action: "shell",
+      enabled: false,
+      meta: { "CMD": "tar czf backup-$(date +%F).tgz ./data" },
+    },
+    {
+      name: "health-check",
+      schedule: "@hourly",
+      action: "http",
+      enabled: false,
+      meta: { "URL": "https://example.com/health", "METHOD": "GET" },
+    },
+    {
+      name: "notify-webhook",
+      schedule: "0 */6 * * *",
+      action: "webhook",
+      enabled: false,
+      meta: { "URL": "https://example.com/webhook" },
+    },
+  ];
 
-  const toggle = card.querySelector('.switch input');
-  toggle.addEventListener('change', () => {
-    task.enabled = toggle.checked;
-    card.dataset.enabled = task.enabled;
-    const led = card.querySelector('.led');
-    led.dataset.state = task.enabled ? 'enabled' : 'disabled';
+  const CHIP_CLASS = { log: "chip-log", shell: "chip-shell", http: "chip-http", webhook: "chip-webhook" };
+  const R = 52;
+  const CIRC = 2 * Math.PI * R;
+
+  /* =========================================================
+     STATE + RENDER
+     ========================================================= */
+  const startTime = Date.now();
+
+  function fmtClock(d) {
+    return d.toLocaleTimeString(tr().locale, { hour12: false });
+  }
+
+  function fmtDuration(ms) {
+    if (ms < 0) ms = 0;
+    let s = Math.floor(ms / 1000);
+    const days = Math.floor(s / 86400); s %= 86400;
+    const h = Math.floor(s / 3600); s %= 3600;
+    const m = Math.floor(s / 60); s %= 60;
+    const pad = n => String(n).padStart(2, '0');
+    if (days > 0) return `${days}${tr().dayUnit} ${pad(h)}:${pad(m)}:${pad(s)}`;
+    return `${pad(h)}:${pad(m)}:${pad(s)}`;
+  }
+
+  function fmtAbsolute(d) {
+    return d.toLocaleString(tr().locale, { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false });
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
+  const grid = document.getElementById('taskGrid');
+
+  TASKS.forEach((task, idx) => {
+    task.cron = parseCron(task.schedule);
+    const now = new Date();
     if (task.enabled) {
-      const now = new Date();
       task.next = nextAfter(task.cron, now);
       task.prev = prevBefore(task.cron, now);
-      pushLog('SYS', 'std', `${task.name} switched to ARMED — next run ${fmtAbsolute(task.next)}`);
     } else {
       task.next = null;
       task.prev = null;
-      pushLog('SYS', 'std', `${task.name} switched to STANDBY`);
     }
-    refreshArmedCount();
+
+    const card = document.createElement('article');
+    card.className = 'card';
+    card.dataset.enabled = task.enabled;
+    card.dataset.idx = idx;
+
+    const metaRows = Object.entries(task.meta).map(([k, v]) =>
+      `<div class="meta-row"><span class="meta-key">${escapeHtml(k)}</span><span class="meta-val mono" title="${escapeHtml(String(v))}">${escapeHtml(String(v))}</span></div>`
+    ).join('');
+
+    card.innerHTML = `
+      <div class="card-head">
+        <span class="led" data-state="${task.enabled ? 'enabled' : 'disabled'}"></span>
+        <h2 class="card-title">${escapeHtml(task.name)}</h2>
+        <span class="chip ${CHIP_CLASS[task.action]}">${escapeHtml(task.action)}</span>
+      </div>
+      <p class="card-desc">${escapeHtml(tr().tasks[task.name] || '')}</p>
+      <div class="card-body">
+        <div class="dial-wrap">
+          <svg class="dial" viewBox="0 0 120 120">
+            <circle class="dial-track" cx="60" cy="60" r="${R}"></circle>
+            <circle class="dial-progress" cx="60" cy="60" r="${R}" stroke-dasharray="${CIRC}" stroke-dashoffset="${CIRC}"></circle>
+          </svg>
+          <div class="dial-center">
+            <div class="dial-time">--:--:--</div>
+            <div class="dial-label">${tr().nextRun}</div>
+          </div>
+        </div>
+        <div class="card-meta">
+          <div class="meta-row"><span class="meta-key key-schedule">${tr().schedule}</span><span class="meta-val mono">${escapeHtml(task.schedule)}</span></div>
+          <div class="meta-row"><span class="meta-key key-nextat">${tr().nextAt}</span><span class="meta-val mono next-at">—</span></div>
+          ${metaRows}
+        </div>
+      </div>
+      <div class="card-actions">
+        <button type="button" class="btn-run">${tr().runNow}</button>
+        <label class="switch">
+          <input type="checkbox" ${task.enabled ? 'checked' : ''}>
+          <span class="slider"></span>
+        </label>
+      </div>
+    `;
+
+    grid.appendChild(card);
   });
-});
 
-function refreshArmedCount() {
-  document.getElementById('armedCount').textContent = TASKS.filter(t => t.enabled).length;
-}
-refreshArmedCount();
+  function updateThemeUI() {
+    document.documentElement.setAttribute('data-theme', theme);
+    const btn = document.getElementById('themeBtn');
+    btn.title = tr().themeTitle;
+    btn.innerHTML = theme === 'dark'
+      ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg>'
+      : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+  }
 
-/* =========================================================
-   TICK LOOP
-   ========================================================= */
-function tick() {
-  const now = new Date();
+  function applyLangUI() {
+    const d = tr();
+    document.documentElement.lang = lang;
+    document.title = d.docTitle;
+    document.getElementById('brandSub').textContent = d.brandSub;
+    document.getElementById('lblSysTime').textContent = d.sysTime;
+    document.getElementById('lblUptime').textContent = d.uptime;
+    document.getElementById('lblStatus').textContent = d.status;
+    document.getElementById('lblArmed').textContent = d.armed;
+    document.getElementById('lblFlightLog').textContent = d.flightLog;
+    document.getElementById('clearLog').textContent = d.clear;
+    document.getElementById('footerNote').textContent = d.footer;
+    const lb = document.getElementById('langBtn');
+    lb.textContent = d.langBtn;
+    lb.title = d.langTitle;
+    document.getElementById('themeBtn').title = d.themeTitle;
 
-  document.getElementById('clock').textContent = fmtClock(now);
-  document.getElementById('uptime').textContent = fmtDuration(now.getTime() - startTime);
+    grid.querySelectorAll('.card').forEach(card => {
+      const idx = Number(card.dataset.idx);
+      const task = TASKS[idx];
+      card.querySelector('.card-desc').textContent = d.tasks[task.name] || '';
+      card.querySelector('.dial-label').textContent = d.nextRun;
+      card.querySelector('.key-schedule').textContent = d.schedule;
+      card.querySelector('.key-nextat').textContent = d.nextAt;
+      const runBtn = card.querySelector('.btn-run');
+      if (!runBtn.classList.contains('running')) {
+        runBtn.textContent = d.runNow;
+      }
+    });
+  }
 
+  /* =========================================================
+     LOG
+     ========================================================= */
+  const logBody = document.getElementById('logBody');
+
+  function pushLog(tag, tagClass, msg) {
+    const line = document.createElement('div');
+    line.className = 'log-line';
+    const ts = fmtClock(new Date());
+    line.innerHTML = `<span class="log-ts">${ts}</span><span class="log-tag ${tagClass}">${tag}</span><span class="log-msg">${escapeHtml(msg)}</span>`;
+    logBody.prepend(line);
+    while (logBody.children.length > 60) logBody.removeChild(logBody.lastChild);
+  }
+
+  document.getElementById('clearLog').addEventListener('click', () => {
+    logBody.innerHTML = '';
+    pushLog('SYS', 'std', tr().logCleared);
+  });
+
+  document.getElementById('themeBtn').addEventListener('click', () => {
+    theme = theme === 'dark' ? 'light' : 'dark';
+    localStorage.setItem(LS_THEME, theme);
+    updateThemeUI();
+  });
+
+  document.getElementById('langBtn').addEventListener('click', () => {
+    lang = lang === 'uk' ? 'en' : 'uk';
+    localStorage.setItem(LS_LANG, lang);
+    applyLangUI();
+    tick();
+  });
+
+  /* =========================================================
+     INTERACTIONS
+     ========================================================= */
   grid.querySelectorAll('.card').forEach(card => {
     const idx = Number(card.dataset.idx);
     const task = TASKS[idx];
-    const dialTime = card.querySelector('.dial-time');
-    const dialProgress = card.querySelector('.dial-progress');
-    const nextAt = card.querySelector('.next-at');
 
-    if (!task.enabled) {
-      dialTime.textContent = 'STANDBY';
-      dialProgress.style.strokeDashoffset = CIRC;
-      nextAt.textContent = '—';
-      return;
-    }
-
-    if (now >= task.next) {
-      pushLog('AUTO', 'ok', `${task.name} -> auto-run on schedule "${task.schedule}"`);
-      task.prev = task.next;
-      task.next = nextAfter(task.cron, now);
-    }
-
-    const remaining = task.next.getTime() - now.getTime();
-    dialTime.textContent = fmtDuration(remaining);
-    nextAt.textContent = fmtAbsolute(task.next);
-
-    const total = task.next.getTime() - task.prev.getTime();
-    const elapsed = now.getTime() - task.prev.getTime();
-    const frac = total > 0 ? Math.min(Math.max(elapsed / total, 0), 1) : 0;
-    dialProgress.style.strokeDashoffset = String(CIRC * (1 - frac));
-
-    const led = card.querySelector('.led');
-    if (remaining <= 5000 && led.dataset.state !== 'armed') {
+    const runBtn = card.querySelector('.btn-run');
+    runBtn.addEventListener('click', () => {
+      runBtn.classList.add('running');
+      runBtn.textContent = tr().running;
+      const led = card.querySelector('.led');
+      const prevState = led.dataset.state;
       led.dataset.state = 'armed';
-    } else if (remaining > 5000 && led.dataset.state === 'armed') {
-      led.dataset.state = 'enabled';
-    }
-  });
-}
+      pushLog('MANUAL', 'man', tr().logManual(task.name, task.action));
+      setTimeout(() => {
+        runBtn.classList.remove('running');
+        runBtn.textContent = tr().runNow;
+        led.dataset.state = prevState;
+      }, 850);
+    });
 
-tick();
-setInterval(tick, 1000);
+    const toggle = card.querySelector('.switch input');
+    toggle.addEventListener('change', () => {
+      task.enabled = toggle.checked;
+      card.dataset.enabled = task.enabled;
+      const led = card.querySelector('.led');
+      led.dataset.state = task.enabled ? 'enabled' : 'disabled';
+      if (task.enabled) {
+        const now = new Date();
+        task.next = nextAfter(task.cron, now);
+        task.prev = prevBefore(task.cron, now);
+        pushLog('SYS', 'std', tr().logArmed(task.name, fmtAbsolute(task.next)));
+      } else {
+        task.next = null;
+        task.prev = null;
+        pushLog('SYS', 'std', tr().logStandby(task.name));
+      }
+      refreshArmedCount();
+      tick();
+    });
+  });
+
+  function refreshArmedCount() {
+    document.getElementById('armedCount').textContent = TASKS.filter(t => t.enabled).length;
+  }
+
+  /* =========================================================
+     TICK LOOP
+     ========================================================= */
+  function tick() {
+    const now = new Date();
+
+    document.getElementById('clock').textContent = fmtClock(now);
+    document.getElementById('uptime').textContent = fmtDuration(now.getTime() - startTime);
+
+    grid.querySelectorAll('.card').forEach(card => {
+      const idx = Number(card.dataset.idx);
+      const task = TASKS[idx];
+      const dialTime = card.querySelector('.dial-time');
+      const dialProgress = card.querySelector('.dial-progress');
+      const nextAt = card.querySelector('.next-at');
+
+      if (!task.enabled) {
+        dialTime.textContent = tr().standby;
+        dialProgress.style.strokeDashoffset = CIRC;
+        nextAt.textContent = '—';
+        return;
+      }
+
+      if (now >= task.next) {
+        pushLog('AUTO', 'ok', tr().logAuto(task.name, task.schedule));
+        task.prev = task.next;
+        task.next = nextAfter(task.cron, now);
+      }
+
+      const remaining = task.next.getTime() - now.getTime();
+      dialTime.textContent = fmtDuration(remaining);
+      nextAt.textContent = fmtAbsolute(task.next);
+
+      const total = task.next.getTime() - task.prev.getTime();
+      const elapsed = now.getTime() - task.prev.getTime();
+      const frac = total > 0 ? Math.min(Math.max(elapsed / total, 0), 1) : 0;
+      dialProgress.style.strokeDashoffset = String(CIRC * (1 - frac));
+
+      const led = card.querySelector('.led');
+      if (remaining <= 5000 && led.dataset.state !== 'armed') {
+        led.dataset.state = 'armed';
+      } else if (remaining > 5000 && led.dataset.state === 'armed') {
+        led.dataset.state = 'enabled';
+      }
+    });
+  }
+
+  updateThemeUI();
+  applyLangUI();
+  refreshArmedCount();
+  pushLog('SYS', 'std', tr().logOnline(TASKS.length, TASKS.filter(t => t.enabled).length));
+  tick();
+  setInterval(tick, 1000);
+})();
 </script>
 </body>
 </html>

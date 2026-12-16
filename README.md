@@ -3,7 +3,7 @@
 [English](README.md) · [Українська](README.uk.md)
 
 [![CI](https://github.com/txltedxgod/taskpilot/actions/workflows/ci.yml/badge.svg)](https://github.com/txltedxgod/taskpilot/actions/workflows/ci.yml)
-[![Python](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/)
+[![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Code style: ruff](https://img.shields.io/badge/lint-ruff-261230.svg)](https://github.com/astral-sh/ruff)
 
@@ -44,7 +44,7 @@ start docs\index.html     # Windows
 - **Friendly CLI** — `list`, `next`, `run`, `serve` and `actions` subcommands.
 - **Testable core** — the scheduler is a pure function of the current time, so
   every behaviour is covered by fast, deterministic unit tests.
-- **Type-hinted & linted** — `mypy` + `ruff` clean, CI across Python 3.9–3.12.
+- **Type-hinted & linted** — `mypy` + `ruff` clean, CI across Python 3.10–3.12.
 
 ---
 
@@ -157,7 +157,7 @@ taskpilot/
 │   └── actions/         # built-in + registry-based actions
 ├── tests/               # pytest suite (cron, config, scheduler, actions)
 ├── examples/tasks.yaml  # sample configuration
-└── .github/workflows/   # CI: lint + type-check + tests (3.9–3.12)
+└── .github/workflows/   # CI: lint + type-check + tests (3.10–3.12)
 ```
 
 ---
