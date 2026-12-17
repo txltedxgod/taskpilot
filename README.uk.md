@@ -1,48 +1,51 @@
-# TaskPilot
+# taskpilot
 
 [English](README.md) · [Українська](README.uk.md)
 
 [![CI](https://github.com/txltedxgod/taskpilot/actions/workflows/ci.yml/badge.svg)](https://github.com/txltedxgod/taskpilot/actions/workflows/ci.yml)
-[![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![Code style: ruff](https://img.shields.io/badge/lint-ruff-261230.svg)](https://github.com/astral-sh/ruff)
+![License: MIT](https://img.shields.io/badge/License-MIT-3DA639.svg)
 
 Легкий інструмент планування задач і автоматизації на Python із підтримкою cron-виразів, плагінних дій (`log`, `shell`, `http`, `webhook`), YAML-конфігурації та CLI. Перевірено в CI на Python **3.10–3.12**.
 
-## Демо — Flight Deck
+## Ключові особливості
 
-Локальна візуалізація розкладу з [`examples/tasks.yaml`](examples/tasks.yaml) доступна в [`docs/index.html`](docs/index.html): таймери зворотного відліку, перемикання стану задач, ручний запуск, журнал подій, світла/темна тема та інтерфейс EN/UK.
+- **Чітка структура на Python** — основні компоненти зосереджені в `.ruff_cache/ (0.17.5, CACHEDIR.TAG)`.
+- **Автоматична перевірка** — локальні тести та GitHub Actions CI.
 
-```bash
-open docs/index.html      # macOS
-start docs\index.html     # Windows
+---
+
+## Архітектура
+
+```mermaid
+flowchart LR
+    CLI[Клієнт / HTTP] --> API[FastAPI / Точка входу]
+    API --> SVC[Основна логіка та сховище]
 ```
 
-## Встановлення
+## Структура проєкту
 
-Потрібен Python 3.10–3.12.
-
-```bash
-git clone https://github.com/txltedxgod/taskpilot.git
-cd taskpilot
-pip install -e ".[dev]"
+```text
+.ruff_cache/ (0.17.5, CACHEDIR.TAG)
+CONTRIBUTING.md
+docs/ (index.html)
+examples/ (tasks.yaml)
+pyproject.toml
+src/ (taskpilot)
+tests/ (test_actions.py, test_config.py, test_cron.py, test_scheduler.py...)
 ```
 
 ## Швидкий старт
 
 ```bash
-taskpilot list -c examples/tasks.yaml
-taskpilot next -c examples/tasks.yaml
-taskpilot run -c examples/tasks.yaml --task heartbeat --dry-run
-taskpilot serve -c examples/tasks.yaml --poll 60
+pip install -e .
+taskpilot --help
 ```
 
-## Тести та перевірки
+## Тестування
 
 ```bash
 ruff check .
-mypy
-pytest --cov=taskpilot --cov-report=term-missing
+pytest -v tests/
 ```
 
 ## Ліцензія
